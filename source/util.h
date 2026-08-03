@@ -1,0 +1,27 @@
+/* util.h -- misc utility functions
+ *
+ * Copyright (C) 2021 fgsfds, Andy Nguyen
+ *
+ * This software may be modified and distributed under the terms
+ * of the MIT license.  See the LICENSE file for details.
+ */
+
+#ifndef __UTIL_H__
+#define __UTIL_H__
+
+#include <stdint.h>
+
+void debug_log_init(const char *path);
+void debug_log_close(void);
+int debugPrintf(const char *text, ...);
+
+void cpu_boost(int on);
+
+int ret0(void);
+int retm1(void);
+
+static inline uint64_t umin(uint64_t a, uint64_t b) {
+  return (a < b) ? a : b;
+}
+
+#endif
